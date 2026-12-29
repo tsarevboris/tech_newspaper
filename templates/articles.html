@@ -3,7 +3,9 @@
     <h1>Picks</h1>
     <ol>
         {% for article in articles %}
-            <li>{{ article }}</li>
+            <li>
+                <a href="{{ article.url }}">{{ article.title }}</a> - {{ article.source }}
+            </li>
         {% endfor %}
     </ol>
 </body>

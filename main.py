@@ -3,21 +3,14 @@ from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
-@app.get("/")
-async def root():
-    return {"Hello": "World"}
+articles = ["Article 1", "Article 2", "Article 3"]
 
-@app.get("/html/", response_class=HTMLResponse)
+@app.get("/", response_class=HTMLResponse)
 async def html():
-    return """
-    <html>
-        <body>
-        <h1>List of Items</h1>
-        <ol>
-            <li>Item 1</li>
-            <li>Item 2</li>
-            <li>Item 3</li>
-        </ol>
-        </body>
-    </html>
-    """
+    html_content = "<html><body><h1>Picks</h1><ol>"
+
+    for article in articles:
+        html_content += f"<li>{article}</li>"
+
+    html_content += "</ol></body></html>"
+    return html_content

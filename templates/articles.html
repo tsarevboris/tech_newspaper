@@ -2,7 +2,18 @@
 <body>
     <h1>Picks</h1>
     <ol>
-        {% for article in articles %}
+        {% for article in picks %}
+            <li>
+                <a href="{{ article.url }}">{{ article.title }}</a> - {{ article.source }}
+                <form method="post" action="/articles/{{ article.id }}/save">
+                    <button type="submit">Save</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ol>
+    <h1>Saved Articles</h1>
+    <ol>
+        {% for article in saved_articles %}
             <li>
                 <a href="{{ article.url }}">{{ article.title }}</a> - {{ article.source }}
             </li>

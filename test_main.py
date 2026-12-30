@@ -3,6 +3,22 @@ from main import app, Article
 
 client = TestClient(app)
 
+def test_homepage_filter_articles(monkeypatch):
+    mock_articles = [Article(id=11, title="Unread, unsaved", url="Test URL", source="Test Source"),
+                     Article(id=2, title="Unread, saved", url="Another URL", source="Another Source", saved=True),
+                     Article(id=34, title="Read, unsaved", url="Read URL", source="Read Source", read=True),
+                     Article(id=55, title="Read, saved", url="Another Read URL", source="Another Read Source", read=True, saved=True)]
+    monkeypatch.setattr("main.articles", mock_articles)
+
+    response = client.get("/")
+    assert response.status_code == 200
+
+    picks_ids = [article.id for article in response.context["picks"]]
+    saved_ids = [article.id for article in response.context["saved_articles"]]
+
+    assert picks_ids == [11]
+    assert saved_ids == [2, 55]
+
 def test_save_unknown_article(monkeypatch):
     monkeypatch.setattr("main.articles", [])
 
@@ -39,3 +55,19 @@ def test_save_article_twice(monkeypatch):
     assert response.status_code == 303
     assert response.headers["location"] == "/"
     assert mock_articles[0].saved
+
+def test_mark_article_as_read(monkeypatch):
+    mock_articles = [Article(id=7, title="Test Article", url="Test URL", source="Test Source"),
+                     Article(id=11, title="Another Article", url="Another URL", source="Another Source")]
+    monkeypatch.setattr("main.articles", mock_articles)
+
+    assert not mock_articles[1].read
+    assert not mock_articles[1].saved
+
+    response = client.post("/articles/11/mark_read", follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/"
+    assert not mock_articles[0].saved
+    assert not mock_articles[0].read
+    assert mock_articles[1].read
+    assert not mock_articles[1].saved

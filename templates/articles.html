@@ -8,6 +8,9 @@
                 <form method="post" action="/articles/{{ article.id }}/save">
                     <button type="submit">Save</button>
                 </form>
+                <form method="post" action="/articles/{{ article.id }}/mark_read">
+                    <button type="submit">Mark as Read</button>
+                </form>
             </li>
         {% endfor %}
     </ol>

@@ -12,6 +12,7 @@ class Article:
     source: str
     saved: bool = False
     read: bool = False
+    dismissed: bool = False
 
 app = FastAPI()
 
@@ -25,7 +26,7 @@ articles = [
 
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
-    picks = [article for article in articles if not article.saved and not article.read]
+    picks = [article for article in articles if not article.saved and not article.read and not article.dismissed]
     saved_articles = [article for article in articles if article.saved]
 
     return templates.TemplateResponse(
@@ -52,3 +53,11 @@ async def mark_article_as_read(article_id: int):
     
     raise HTTPException(status_code=404, detail="Article not found")
     
+@app.post("/articles/{article_id}/dismiss")
+async def dismiss_article(article_id: int):
+    for article in articles:
+        if article.id == article_id:
+            article.dismissed = True
+            return RedirectResponse(url="/", status_code=303)
+    
+    raise HTTPException(status_code=404, detail="Article not found")

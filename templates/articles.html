@@ -11,6 +11,9 @@
                 <form method="post" action="/articles/{{ article.id }}/mark_read">
                     <button type="submit">Mark as Read</button>
                 </form>
+                <form method="post" action="/articles/{{ article.id }}/dismiss">
+                    <button type="submit">Dismiss</button>
+                </form>
             </li>
         {% endfor %}
     </ol>

@@ -7,7 +7,8 @@ def test_homepage_filter_articles(monkeypatch):
     mock_articles = [Article(id=11, title="Unread, unsaved", url="Test URL", source="Test Source"),
                      Article(id=2, title="Unread, saved", url="Another URL", source="Another Source", saved=True),
                      Article(id=34, title="Read, unsaved", url="Read URL", source="Read Source", read=True),
-                     Article(id=55, title="Read, saved", url="Another Read URL", source="Another Read Source", read=True, saved=True)]
+                     Article(id=55, title="Read, saved", url="Another Read URL", source="Another Read Source", read=True, saved=True),
+                     Article(id=77, title="Dismissed", url="Dismissed URL", source="Dismissed Source", dismissed=True)]
     monkeypatch.setattr("main.articles", mock_articles)
 
     response = client.get("/")
@@ -71,3 +72,18 @@ def test_mark_article_as_read(monkeypatch):
     assert not mock_articles[0].read
     assert mock_articles[1].read
     assert not mock_articles[1].saved
+
+def test_dismiss_article(monkeypatch):
+    mock_articles = [Article(id=5, title="Test Article", url="Test URL", source="Test Source"),
+                     Article(id=8, title="Another Article", url="Another URL", source="Another Source")]
+    monkeypatch.setattr("main.articles", mock_articles)
+
+    assert not mock_articles[1].dismissed
+
+    response = client.post("/articles/8/dismiss", follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/"
+    assert not mock_articles[0].dismissed
+    assert mock_articles[1].dismissed
+    assert not mock_articles[1].saved
+    assert not mock_articles[1].read

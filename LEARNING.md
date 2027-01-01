@@ -1,10 +1,27 @@
-# Learning reference
+# The Python web stack
 
-- **Project tools:** [uv projects, pyproject.toml, uv.lock and .venv](https://docs.astral.sh/uv/guides/projects/) · [Git ignore rules](https://git-scm.com/docs/gitignore)
-- **Python:** [Dataclasses](https://docs.python.org/3/library/dataclasses.html) · [List comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)
-- **FastAPI:** [First steps and JSON responses](https://fastapi.tiangolo.com/tutorial/first-steps/) · [HTML responses](https://fastapi.tiangolo.com/advanced/custom-response/#html-response) · [In-memory state](https://fastapi.tiangolo.com/deployment/concepts/#memory-per-process)
-- **Response headers:** [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type) · [Inspect headers with curl -i](https://curl.se/docs/manpage.html#-i)
-- **Jinja:** [FastAPI templates](https://fastapi.tiangolo.com/advanced/templates/) · [For loops](https://jinja.palletsprojects.com/en/stable/templates/#for) · [Autoescaping and `|safe`](https://jinja.palletsprojects.com/en/stable/templates/#working-with-automatic-escaping)
-- **HTML:** [Article links](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) · [POST forms](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form)
-- **Saving articles:** [Article IDs as path parameters](https://fastapi.tiangolo.com/tutorial/path-params/) · [Idempotency](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent) · [HTTPException and 404 errors](https://fastapi.tiangolo.com/tutorial/handling-errors/)
-- **Redirects:** [RedirectResponse](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse) · [303 See Other (Post/Redirect/Get)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303) · [307 Temporary Redirect](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/307)
+## Python dependencies
+
+- **[uv](https://docs.astral.sh/uv/guides/projects/)** resolves Python package requirements and manages isolated environments for development, testing and deployment.
+- **[Dependency locking](https://docs.astral.sh/uv/concepts/projects/sync/)** keeps package versions consistent across local environments, CI runners and container builds.
+
+## Request handling
+
+- **[Uvicorn](https://fastapi.tiangolo.com/deployment/manually/#asgi-servers)** passes HTTP requests to FastAPI through ASGI, the standard interface between server and application.
+- **[FastAPI](https://fastapi.tiangolo.com/features/)** builds on Starlette's routing and middleware, adding request validation and API schema generation.
+- **[Jinja](https://fastapi.tiangolo.com/advanced/templates/)** adds optional server-side HTML rendering alongside FastAPI's JSON responses.
+
+## Testing and CI
+
+- **[pytest](https://fastapi.tiangolo.com/tutorial/testing/)** runs endpoint tests that use FastAPI's HTTPX-backed TestClient to call the application without a network server.
+- **[GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)** can recreate the environment with uv and run the same suite on pushes and pull requests.
+
+## Containers and services
+
+- **[Docker builds](https://docs.docker.com/build/concepts/dockerfile/)** use a Dockerfile to package the application and its dependencies into an image.
+- **[Docker Compose](https://docs.docker.com/compose/intro/compose-application-model/)** runs services on a shared network, combining locally built images with prebuilt ones such as PostgreSQL.
+
+## PostgreSQL and storage
+
+- **[Psycopg](https://www.psycopg.org/psycopg3/docs/) and [psql](https://www.postgresql.org/docs/current/app-psql.html)** connect to the same PostgreSQL server. Psycopg is a Python driver; psql provides interactive SQL access.
+- **[Docker volumes](https://docs.docker.com/engine/storage/volumes/)** keep database files independent of the container's lifetime, so a replacement container can reuse the data.
